@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Auto Car Wash Registration</title>
+
+    <style>
+
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body{
+            background: #f4f6f9;
+            display: flex;
+            justify-content: center;
+            padding: 40px;
+        }
+
+        .container{
+            width: 900px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+        }
+
+        .header{
+            background: #0077cc;
+            color: white;
+            padding: 25px;
+            text-align: center;
+        }
+
+        .header h1{
+            margin-bottom: 10px;
+        }
+
+        .form-section{
+            padding: 30px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .form-section h2{
+            margin-bottom: 20px;
+            color: #0077cc;
+        }
+
+        .row{
+            display: flex;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+
+        .form-group{
+            flex: 1;
+        }
+
+        label{
+            display: block;
+            margin-bottom: 8px;
+            font-weight: bold;
+        }
+
+        input,
+        select{
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+        }
+
+        .checkbox-group{
+            margin-bottom: 15px;
+        }
+
+        .submit-area{
+            padding: 30px;
+            text-align: center;
+        }
+
+        button{
+            background: #28a745;
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 18px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        button:hover{
+            background: #218838;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <div class="header">
+        <h1>Smart Auto Car Wash</h1>
+        <p>Customer Registration Form</p>
+    </div>
+
+    <form action="RegisterController" method="post">
+
+        <!-- PERSONAL INFORMATION -->
+        <div class="form-section">
+
+            <h2>Personal Information</h2>
+
+            <div class="row">
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Enter full name" required="" name="txtfullname">
+                </div>
+
+                <div class="form-group">
+                    <label>Phone Number</label>
+                    <input type="text" placeholder="Enter phone number"  pattern="^0[0-9]{7,11}$" name="txtphonenum">
+                </div>
+
+            </div>
+
+            <div class="row">
+
+                <div class="form-group">
+                    <label>Email</label>
+                    <input type="email" placeholder="Enter email" name="txtemail" required="">
+                </div>
+
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" placeholder="Enter password" name="txtpassword" required="">
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- FACE REGISTRATION -->
+        <div class="form-section">
+
+            <h2>Face Recognition Registration</h2>
+
+            <div class="row">
+
+                <div class="form-group">
+                    <label>Upload Face Image</label>
+                    <input type="file" name="txtfaceimage">
+                </div>
+
+                <div class="form-group">
+                    <label>Upload Additional Face Image</label>
+                    <input type="file">
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- VEHICLE INFORMATION -->
+        <div class="form-section">
+
+            <h2>Vehicle Information</h2>
+
+            <div class="row">
+
+                <div class="form-group">
+                    <label>License Plate</label>
+                    <input type="text" placeholder="51A-12345">
+                </div>
+
+                <div class="form-group">
+                    <label>Car Brand</label>
+
+                    <select name="txtbrand">
+                        <option value="Toyota">Toyota</option>
+                        <option value="Honda">Honda</option>
+                        <option value="Kia">Kia</option>
+                        <option value="Hyundai">Hyundai</option>
+                        <option value="Ford">Ford</option>
+                    </select>
+
+                </div>
+
+            </div>
+
+            <div class="row">
+
+                <div class="form-group">
+                    <label>Vehicle Model</label>
+                    <input type="text" placeholder="Vios / Civic / CX5">
+                </div>
+
+                <div class="form-group">
+                    <label>Vehicle Color</label>
+                    <input type="text" placeholder="White / Black">
+                </div>
+
+            </div>
+
+            <div class="row">
+
+                <div class="form-group">
+                    <label>Upload Vehicle Image</label>
+                    <input type="file">
+                </div>
+
+                <div class="form-group">
+                    <label>Upload License Plate Image</label>
+                    <input type="file">
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- PRIVACY -->
+        <div class="form-section">
+
+            <h2>Privacy & Consent</h2>
+
+            <div class="checkbox-group">
+                <input type="checkbox" required="" name="txtchk1">
+                I agree to facial recognition check-in
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" required="">
+                I agree to license plate recognition
+            </div>
+
+            <div class="checkbox-group">
+                <input type="checkbox" required="">
+                I accept the privacy policy
+            </div>
+
+        </div>
+
+        <!-- SUBMIT -->
+        <div class="submit-area">
+
+            <button type="submit">
+                Create Account
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+</body>
+</html>
